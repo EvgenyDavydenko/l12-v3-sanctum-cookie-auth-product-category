@@ -1,0 +1,62 @@
+services:
+    nginx-phpfpm:
+        build: docker
+        image: nginx-phpfpm:latest
+        container_name: nginx-phpfpm
+        ports:
+            - 8080:80
+        volumes:
+            - ./backend/:/var/www/backend
+            # - ./frontend/dist:/var/www/frontend
+        networks:
+            - docker_network
+        depends_on:
+            - database
+    database:
+        image: postgres:16.13-trixie
+        container_name: postgres-trixie
+        restart: always
+        environment:
+            POSTGRES_DB: laravel
+            POSTGRES_USER: pgadmin
+            POSTGRES_PASSWORD: pgadmin
+        networks:
+            - docker_network
+    pgadmin:
+        image: dpage/pgadmin4:9.14.0
+        container_name: pgadmin
+        restart: always
+        ports:
+            - 8086:80
+        environment:
+            PGADMIN_DEFAULT_EMAIL: pgadmin@mail.loc
+            PGADMIN_DEFAULT_PASSWORD: pgadmin
+        networks:
+            - docker_network
+        depends_on:
+            - database
+    nodejs:
+        image: "node:24.15.0-trixie"
+        container_name: nodejs-trixie
+        user: "node"
+        working_dir: /home/node/app
+        environment:
+            - NODE_ENV=development
+        ports:
+            - 5173:5173
+        volumes:
+            - ./frontend/:/home/node/app
+        tty: true
+        # command: "npm run dev -- --host"
+        networks:
+            - docker_network
+
+networks:
+    docker_network:
+        driver: bridge
+
+# ps aux
+# supervisorctl status
+
+# docker logs nginx-phpfpm
+# docker logs nodejs-trixie

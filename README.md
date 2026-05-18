@@ -1,0 +1,36 @@
+## Laravel12 Vue3 - каталог товаров\категорий с административной панелью для их управления
+
+### Процесс создания проекта:
+* Поднять контейнеры
+```
+mkdir frontend backend
+docker compose up -d --build
+```
+
+* Creating a Laravel Project and Install Laravel Sanctum
+```
+docker exec -it --user www-data nginx-phpfpm bash
+composer create-project "laravel/laravel:^12.0" ./
+
+php artisan install:api
+rm database/migrations/***_create_personal_access_tokens_table.php
+php artisan config:publish cors
+```
+
+* Creating a Vue Application with Vue-Router, Axios and BootstrapCSS
+```
+docker exec -it nodejs-trixie bash
+npm create vue@latest
+npm install
+npm i axios bootstrap@5.3.8
+```
+
+* Simple Auth
+---
+1.  Настроить подключение к БД в .env
+2.  Реализация аутентификации на сервере
+3.  Запрос на получение токена и приватный эндпоинт
+4.  Перезапустить контейнер со стартом фронтенда и миграциями
+---
+
+* Реализация аутентификации на клиенте
