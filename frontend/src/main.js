@@ -1,9 +1,12 @@
 import { createApp } from 'vue'
-import App from './SimpleAuth.vue'
+import App from './App.vue'
 import router from './router'
+import axios from 'axios'
+import 'bootstrap/dist/css/bootstrap.min.css'
+import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 
-const app = createApp(App)
+axios.defaults.withCredentials = true
+axios.defaults.withXSRFToken = true
+axios.defaults.baseURL = 'http://localhost:8080'
 
-app.use(router)
-
-app.mount('#app')
+createApp(App).use(router).mount('#app')
