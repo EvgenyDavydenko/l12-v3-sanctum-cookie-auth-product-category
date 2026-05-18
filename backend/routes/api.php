@@ -2,6 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProductIndexController;
+
+Route::get('/products', ProductIndexController::class);
 
 // ---------------------------------------------------------------
 // Authentication (API - Session-based for SPA)

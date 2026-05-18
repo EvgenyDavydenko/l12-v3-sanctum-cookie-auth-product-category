@@ -34,3 +34,10 @@ npm i axios bootstrap@5.3.8
 ---
 
 * Реализация аутентификации на клиенте
+
+* Вывод списка товаров с пагинацией
+```
+php artisan make:model Product -mf
+php artisan make:controller ProductIndexController
+php artisan make:resource ProductResource
+```
