@@ -47,7 +47,7 @@ services:
         volumes:
             - ./frontend/:/home/node/app
         tty: true
-        # command: "npm run dev -- --host"
+        command: "npm run dev -- --host"
         networks:
             - docker_network
 
