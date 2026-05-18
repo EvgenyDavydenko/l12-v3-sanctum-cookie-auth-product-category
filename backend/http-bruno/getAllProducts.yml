@@ -14,6 +14,10 @@ http:
       value: "2"
       type: query
       disabled: true
+    - name: category_id
+      value: "3"
+      type: query
+      disabled: true
   auth: inherit
 
 settings:

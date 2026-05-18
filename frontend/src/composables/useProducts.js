@@ -1,8 +1,9 @@
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import axios from 'axios'
 
 export default function useProducts() {
   const products = ref([])
+  const categoryId = ref('')
   const isLoading = ref(false)
   const error = ref(null)
 
@@ -20,9 +21,13 @@ export default function useProducts() {
     error.value = null
 
     try {
-      const response = await axios.get('/api/products', {
-        params: { page: page },
-      })
+      const params = { page }
+      if (categoryId.value) {
+        params.category_id = categoryId.value
+      }
+
+      const response = await axios.get('/api/products', { params })
+
       products.value = response.data.data
       meta.value = response.data.meta
     } catch (err) {
@@ -43,8 +48,14 @@ export default function useProducts() {
     }
   }
 
+  watch(categoryId, () => {
+    meta.value.current_page = 1
+    fetchProducts(1)
+  })
+
   return {
     products,
+    categoryId,
     isLoading,
     error,
     meta,

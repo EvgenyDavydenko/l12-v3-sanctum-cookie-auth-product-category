@@ -2,8 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryIndexController;
 use App\Http\Controllers\ProductIndexController;
 
+Route::get('/categories', CategoryIndexController::class);
 Route::get('/products', ProductIndexController::class);
 
 // ---------------------------------------------------------------

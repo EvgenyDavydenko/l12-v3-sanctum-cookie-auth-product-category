@@ -12,7 +12,12 @@ class ProductIndexController extends Controller
     public function __invoke(Request $request): AnonymousResourceCollection
     {
         $perPage = 8;
-        $products = Product::paginate($perPage);
+
+        $products = Product::with('category')
+            ->when($request->filled('category_id'), function ($query) use ($request) {
+                $query->where('category_id', $request->category_id);
+            })
+            ->paginate($perPage);
 
         return ProductResource::collection($products);
     }

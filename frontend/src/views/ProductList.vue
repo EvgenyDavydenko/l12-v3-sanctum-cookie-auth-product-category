@@ -1,12 +1,16 @@
 <script setup>
 import { onMounted } from 'vue'
 import useProducts from '@/composables/useProducts'
+import useCategories from '@/composables/useCategories'
 import AppPagination from '@/components/AppPagination.vue'
+import CategoryFilter from '@/components/CategoryFilter.vue'
 
-const { products, isLoading, error, meta, fetchProducts, changePage } = useProducts()
+const { products, categoryId, isLoading, error, meta, fetchProducts, changePage } = useProducts()
+const { categories, fetchCategories, error: catErr, isLoading: isCatLoading } = useCategories()
 
 // Запрос данных при монтировании
 onMounted(() => {
+  fetchCategories()
   fetchProducts()
 })
 </script>
@@ -14,6 +18,13 @@ onMounted(() => {
 <template>
   <div class="container mt-4">
     <h1 class="mb-4 display-6 fw-bold">Список товаров</h1>
+
+    <!-- Фильтр категорий -->
+    <CategoryFilter
+      v-model="categoryId"
+      :categories="categories"
+      :disabled="isCatLoading || catErr"
+    />
 
     <!-- Индикатор загрузки -->
     <div v-if="isLoading" class="text-center py-5">
@@ -32,6 +43,10 @@ onMounted(() => {
     <div v-else-if="products && products.length" class="row g-4">
       <div v-for="product in products" :key="product.id" class="col-xl-3 col-lg-4 col-sm-6">
         <div class="card h-100 shadow border-1">
+          <div class="badge bg-secondary position-absolute top-0 end-0 m-2">
+            {{ product.category?.name }}
+          </div>
+
           <div class="card-body d-flex flex-column">
             <h5 class="card-title fw-bold">
               {{ product.name }}

@@ -41,3 +41,11 @@ php artisan make:model Product -mf
 php artisan make:controller ProductIndexController
 php artisan make:resource ProductResource
 ```
+
+* Фильтрация товаров по категории
+```
+php artisan make:model Category -mf
+php artisan make:controller CategoryIndexController
+php artisan make:resource CategoryResource
+php artisan make:migration add_category_id_to_products_table
+```

@@ -20,6 +20,10 @@ class ProductResource extends JsonResource
             'name' => $this->name,
             'description' => $this->description,
             'price' => $this->price,
+            'category' => [
+                'id' => $this->category?->id,
+                'name' => $this->category?->name,
+            ],
 
             'created_at' => $this->created_at
                 ? Carbon::parse($this->created_at)->translatedFormat('d F Y H:i')
