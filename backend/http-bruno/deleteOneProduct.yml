@@ -1,0 +1,22 @@
+info:
+  name: deleteOneProduct
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{BaseUrl}}/api/products/6"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Referer
+      value: localhost:8080
+    - name: X-XSRF-TOKEN
+      value: "{{csrf_token}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

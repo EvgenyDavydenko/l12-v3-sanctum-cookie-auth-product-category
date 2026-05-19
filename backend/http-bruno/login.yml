@@ -1,0 +1,42 @@
+info:
+  name: login
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BaseUrl}}/api/login"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+    - name: Referer
+      value: localhost:8080
+    - name: X-XSRF-TOKEN
+      value: "{{csrf_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "admin@mail.com",
+        "password": "password"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const csrfToken = bru.cookies.get("XSRF-TOKEN");
+
+        bru.setEnvVar(
+          "csrf_token",
+          decodeURIComponent(csrfToken)
+        );
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

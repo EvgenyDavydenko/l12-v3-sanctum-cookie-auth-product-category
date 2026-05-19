@@ -4,9 +4,11 @@ import useProducts from '@/composables/useProducts'
 import useCategories from '@/composables/useCategories'
 import AppPagination from '@/components/AppPagination.vue'
 import CategoryFilter from '@/components/CategoryFilter.vue'
+import useAuth from '@/composables/useAuth'
 
-const { products, categoryId, isLoading, error, meta, fetchProducts, changePage } = useProducts()
+const { products, categoryId, isLoading, error, meta, fetchProducts, changePage, deleteProduct } = useProducts()
 const { categories, fetchCategories, error: catErr, isLoading: isCatLoading } = useCategories()
+const { user } = useAuth()
 
 // Запрос данных при монтировании
 onMounted(() => {
@@ -56,9 +58,30 @@ onMounted(() => {
               {{ product.description }}
             </p>
 
+            <!-- Верхняя часть -->
             <div class="mt-3 pt-3 border-top d-flex justify-content-between align-items-center">
               <span class="fs-5 fw-bold text-primary">{{ product.price }} ₽</span>
-              <button class="btn btn-outline-primary btn-sm">Подробнее</button>
+              <router-link 
+                :to="{ name: 'ProductShow', params: { id: product.id } }" 
+                class="btn btn-outline-primary btn-sm"
+              >
+                Подробнее
+              </router-link>
+            </div>
+
+            <!-- Нижняя часть -->
+            <div v-if="user" class="d-flex gap-2 mt-2">
+              <button
+                class="btn btn-outline-warning btn-sm flex-fill"
+              >
+                Редакт.
+              </button>                
+              <button 
+                @click="deleteProduct(product.id)" 
+                class="btn btn-outline-danger btn-sm flex-fill"
+              >
+                Удалить
+              </button>
             </div>
           </div>
         </div>

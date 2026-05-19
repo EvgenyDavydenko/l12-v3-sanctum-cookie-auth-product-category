@@ -48,6 +48,25 @@ export default function useProducts() {
     }
   }
 
+    const deleteProduct = async (id) => {
+    if (!confirm('Вы уверены, что хотите удалить этот товар?')) {
+      return;
+    }
+    try {
+      await axios.delete(`/api/products/${id}`);
+      await fetchProducts();
+      
+    } catch (error) {
+      console.error('Ошибка при удалении товара:', error);
+      
+      if (error.response) {
+        alert(`Не удалось удалить товар: ${error.response.data.message || 'Ошибка сервера'}`);
+      } else {
+        alert('Произошла сетевая ошибка при удалении товара');
+      }
+    }
+  };
+
   watch(categoryId, () => {
     meta.value.current_page = 1
     fetchProducts(1)
@@ -61,5 +80,6 @@ export default function useProducts() {
     meta,
     fetchProducts,
     changePage,
+    deleteProduct,
   }
 }

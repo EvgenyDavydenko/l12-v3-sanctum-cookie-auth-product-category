@@ -49,3 +49,9 @@ php artisan make:controller CategoryIndexController
 php artisan make:resource CategoryResource
 php artisan make:migration add_category_id_to_products_table
 ```
+
+* Показать и удалить товар
+```
+php artisan make:controller ProductShowController
+php artisan make:controller ProductDeleteController
+```

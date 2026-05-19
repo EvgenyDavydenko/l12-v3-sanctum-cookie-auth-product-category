@@ -1,0 +1,29 @@
+info:
+  name: getCSRF
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{BaseUrl}}/sanctum/csrf-cookie"
+  headers:
+    - name: Accept
+      value: application/json
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const csrfToken = bru.cookies.get("XSRF-TOKEN");
+
+        bru.setEnvVar(
+          "csrf_token",
+          decodeURIComponent(csrfToken)
+        );
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
