@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import NotFoundPage from '@/views/NotFoundPage.vue'
 import ProductList from '@/views/ProductList.vue'
 import ProductShow from '@/views/ProductShow.vue'
+import ProductCreateEdit from '@/views/ProductCreateEdit.vue'
 import LoginPage from '@/views/LoginPage.vue'
 import ProfilePage from '@/views/ProfilePage.vue'
 import useAuth from '@/composables/useAuth'
@@ -23,6 +24,19 @@ const routes = [
     path: '/products/:id', 
     component: ProductShow, 
     name: 'ProductShow',
+    props: true
+  },
+  {
+    path: '/products/create',
+    component: ProductCreateEdit,
+    name: 'ProductCreate',
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/products/:id/edit',
+    component: ProductCreateEdit,
+    name: 'ProductEdit',
+    meta: { requiresAuth: true },
     props: true
   },
   {

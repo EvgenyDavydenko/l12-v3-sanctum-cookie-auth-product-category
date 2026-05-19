@@ -1,0 +1,33 @@
+info:
+  name: updateProduct
+  type: http
+  seq: 8
+
+http:
+  method: PATCH
+  url: "{{BaseUrl}}/api/products/55"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+    - name: Referer
+      value: localhost:8080
+    - name: X-XSRF-TOKEN
+      value: "{{csrf_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "мобильник самсунг upd",
+        "description": "с видеокамерой",
+        "price": 59.11,
+        "category_id": 4
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

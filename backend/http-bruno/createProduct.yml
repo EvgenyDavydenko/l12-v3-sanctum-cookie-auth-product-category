@@ -1,0 +1,33 @@
+info:
+  name: createProduct
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{BaseUrl}}/api/products"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+    - name: Referer
+      value: localhost:8080
+    - name: X-XSRF-TOKEN
+      value: "{{csrf_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "мобильник самсунг",
+        "description": "с видеокамерой",
+        "price": 59.99,
+        "category_id": 5
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -5,6 +5,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryIndexController;
 use App\Http\Controllers\ProductIndexController;
 use App\Http\Controllers\ProductShowController;
+use App\Http\Controllers\ProductStoreController;
+use App\Http\Controllers\ProductUpdateController;
 use App\Http\Controllers\ProductDeleteController;
 
 Route::get('/categories', CategoryIndexController::class);
@@ -27,5 +29,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
     // Session authenticated user info (SPA uses this; works with cookies)
     Route::get('/user', [AuthController::class, 'user'])->name('auth.user');
 
+    Route::post('/products', ProductStoreController::class);
+    Route::patch('/products/{product}', ProductUpdateController::class);
     Route::delete('/products/{product}', ProductDeleteController::class);
 });

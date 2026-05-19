@@ -55,3 +55,11 @@ php artisan make:migration add_category_id_to_products_table
 php artisan make:controller ProductShowController
 php artisan make:controller ProductDeleteController
 ```
+
+* Создание и обновление товара
+```
+php artisan make:controller ProductStoreController
+php artisan make:controller ProductUpdateController
+php artisan make:request ProductStoreRequest
+php artisan make:request ProductUpdateRequest
+```

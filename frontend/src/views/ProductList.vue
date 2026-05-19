@@ -21,12 +21,25 @@ onMounted(() => {
   <div class="container mt-4">
     <h1 class="mb-4 display-6 fw-bold">Список товаров</h1>
 
-    <!-- Фильтр категорий -->
-    <CategoryFilter
-      v-model="categoryId"
-      :categories="categories"
-      :disabled="isCatLoading || catErr"
-    />
+    <!-- Верхняя панель: Фильтр и Кнопка создания -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <!-- Фильтр категорий -->
+      <div style="min-width: 400px; max-width: 600px; width: 100%;">
+        <CategoryFilter
+          v-model="categoryId"
+          :categories="categories"
+          :disabled="isCatLoading || catErr"
+        />
+      </div>
+
+      <router-link 
+        v-if="user" 
+        :to="{ name: 'ProductCreate' }" 
+        class="btn btn-success"
+      >
+        + Добавить товар
+      </router-link>
+    </div>
 
     <!-- Индикатор загрузки -->
     <div v-if="isLoading" class="text-center py-5">
@@ -71,11 +84,12 @@ onMounted(() => {
 
             <!-- Нижняя часть -->
             <div v-if="user" class="d-flex gap-2 mt-2">
-              <button
+              <router-link 
+                :to="{ name: 'ProductEdit', params: { id: product.id } }"
                 class="btn btn-outline-warning btn-sm flex-fill"
               >
                 Редакт.
-              </button>                
+              </router-link>                
               <button 
                 @click="deleteProduct(product.id)" 
                 class="btn btn-outline-danger btn-sm flex-fill"
