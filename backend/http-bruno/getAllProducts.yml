@@ -15,7 +15,31 @@ http:
       type: query
       disabled: true
     - name: category_id
-      value: "3"
+      value: "5"
+      type: query
+      disabled: true
+    - name: in_stock
+      value: "1"
+      type: query
+      disabled: true
+    - name: q
+      value: illo
+      type: query
+      disabled: true
+    - name: price_from
+      value: "200"
+      type: query
+      disabled: true
+    - name: price_to
+      value: "500"
+      type: query
+      disabled: true
+    - name: rating_from
+      value: "2"
+      type: query
+      disabled: true
+    - name: sort
+      value: price_desc
       type: query
       disabled: true
   auth: inherit

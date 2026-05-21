@@ -63,3 +63,20 @@ php artisan make:controller ProductUpdateController
 php artisan make:request ProductStoreRequest
 php artisan make:request ProductUpdateRequest
 ```
+
+* Добавить поля для фильтрации и возможность сортировки
+
+Фильтры (через query-параметры):
+- q — поиск по подстроке в name
+- price_from, price_to
+- category_id
+- in_stock (true/false)
+- rating_from
+
+Сортировка:
+параметр sort с допустимыми значениями: price_asc, price_desc, rating_desc, newest.
+
+```
+php artisan make:migration add_in_stock_and_rating_to_products_table
+php artisan make:request ProductIndexRequest
+```

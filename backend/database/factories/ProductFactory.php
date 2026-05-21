@@ -25,6 +25,8 @@ class ProductFactory extends Factory
             'description' => fake()->sentence(5),
             'price' => fake()->randomFloat(2, 10, 1000),
             'category_id' => Category::factory(),
+            'in_stock' => fake()->boolean(80), // 80% товаров в наличии
+            'rating' => fake()->randomFloat(1, 0, 5),
         ];
     }
 }
