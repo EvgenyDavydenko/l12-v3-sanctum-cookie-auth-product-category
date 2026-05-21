@@ -7,7 +7,7 @@ services:
             - 8080:80
         volumes:
             - ./backend/:/var/www/backend
-            # - ./frontend/dist:/var/www/frontend
+            - ./frontend/dist:/var/www/frontend
         networks:
             - docker_network
         depends_on:
@@ -47,7 +47,7 @@ services:
         volumes:
             - ./frontend/:/home/node/app
         tty: true
-        command: "npm run dev -- --host"
+        # command: "npm run dev -- --host"
         networks:
             - docker_network
 
